@@ -10,6 +10,7 @@ from sklearn.model_selection import cross_val_score,cross_val_predict
 from sklearn.metrics import classification_report
 import matplotlib.pyplot as plt
 from sklearn.metrics import precision_recall_curve
+from sklearn.model_selection import StratifiedKFold
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.model_selection import GridSearchCV
 
@@ -126,5 +127,17 @@ plt.plot(thresholds,recalls[:-1],"g-",label="Recall",linewidth=2)
 plt.xlabel("Threshold")
 plt.legend(loc="center left")
 plt.grid(True)
-plt.savefig("Titanic_Classifier/precisions_recall.png",dpi=150)
+plt.savefig("precisions_recall.png",dpi=150)
 plt.show()
+
+X_test = preprocess_pipeline.fit_transform(test_data[num_attrib + cat_attrib])
+y_pred = grid_search.best_estimator_.predict(X_test)
+
+submission = pd.DataFrame({
+    "PassengerId": test_data["PassengerId"],
+    "Survived": y_pred
+})
+submission.to_csv("Submission.csv", index = False)
+
+
+
