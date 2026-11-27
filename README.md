@@ -92,6 +92,7 @@ The model is better at identifying who died than who survived: it still misses a
 -The cabin and age bucketing made no significant difference.
 - Tuning the hyperparameter change the result. The grid-searched forest increased to 0.8384 which is about 0.03 above default forest (0.8070).
 - Combining SibSp and Parch changed almost nothing. 
+- On unseen data on Kaggle the model scored 0.76315 which is 0.07525 lower than the grid-search score (0.83840)
 
 ## Limitations
 - best_score is optimistic. It is the best of 36 candidates, all scored on the same folds.
